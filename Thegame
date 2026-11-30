@@ -24,7 +24,7 @@ int main()
         cout << "Potions: " << Potions << endl;
         cin >> choice;
 
-        if (choice == "Attack")
+        if (choice == "Attack") // Take away 2 healt from EnemyHealth and EnemyDamage from PlayerHealth
         {
             cout << "You dealt 2 damage!";
 
@@ -34,13 +34,13 @@ int main()
 
             PlayerHealth -= EnemyDamage;
         }
-    if (choice == "Block")
+    if (choice == "Block") //Tells you how much damage the enemy dealt without taking away from the players health
     {
         cout << "You Blocked" << endl;
-        cout << "The enemy woldve dealt: " << EnemyDamage << " Damage!" << endl;
+        cout << "The enemy wold've dealt: " << EnemyDamage << " Damage!" << endl;
     }
 
-    if (choice == "Heal" && Potions > 0 ) // If quantity of potions is higher than 0 you can use this action
+    if (choice == "Heal" && Potions > 0 ) // If quantity of potions is higher than 0 you can use this action to heal 5 HP
     {
         cout << "You Drank a potion." << endl;
         cout << "You healed: " << Heal << " Health." << endl;
@@ -51,7 +51,7 @@ int main()
 
     else
     {
-        cout << "Not something you can do" << endl;
+        cout << "Not something you can do." << endl;
 
     }
 
