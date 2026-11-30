@@ -1,43 +1,57 @@
-    while (PlayerHealth > 0 && EnemieHealth > 0)
-    {
+#pragma
+#include <iostream>
+
+using namespace std;
+
+class Battle {
+
+};
+
+int main() 
+{
+    int PlayerHealth = 20; 
+    int EnemieHealth = 20; 
+    string choice;
+    int EnemyDamage = 3;
+    int Heal = 5;
+    int Potions = 1;
+
+   while (PlayerHealth > 0 && EnemieHealth > 0) // While The player and the enemies health has not reach 0 this will continue being called
+   {
         cout << "Player has: " << PlayerHealth << " HP" << endl;
         cout << "Enemie has: " << EnemieHealth << " HP" << endl;
-        cout << "Health Potions: " << potions << endl;
-        cout << "You can Attack, Block or Heal: ";
-
 
         cin >> choice;
 
-        if (choice == "Attack")
+        if (choice == "attack")
         {
-            cout << "You dealt 2 damage!" << endl;
+            cout << "You dealt 2 damage!";
 
             EnemieHealth -= 2;
-            cout << "The enemie attacked for: " << EnemyDamage << " damage!"<< endl;
-            PlayerHealth -= EnemyDamage;
         }
+    if (choice == "Block")
+    {
+        cout << "You Blocked" << endl;
+        cout << "The enemy woldve dealt: " << EnemyDamage << " Damage!" << endl;
+    }
 
-        if (choice == "Block")
-        {
-            cout << "You Blocked" << endl;
-            cout << "The enemy woldve dealt: " << EnemyDamage << " Damage!" << endl ;
-        }
-
-        if (choice == "Heal")
-        {
-            cout << "You Drank a potion!";
-            cout << "You healed: " << Heal << " Health!" << endl;
-            PlayerHealth += Heal;
-            potions -= 1;
-
-            if (potions <= 0)
-            {
-                cout << "You dont have any potions" << endl;
-            }
-        }
-
+    if (choice == "Heal" && Potions > 0 ) // If quantity of potions is higher than 0 you can use this action
+    {
+        cout << "You Drank a potion." << endl;
+        cout << "You healed: " << Heal << " Health." << endl;
+        PlayerHealth += Heal;
+        Potions -= 1;
 
     }
 
-    return 0;
+    else
+    {
+        cout << "Thats not a valid action" << endl;
+
+    }
+
+
+   }
+
+        return 0;
 }
