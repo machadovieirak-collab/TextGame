@@ -14,20 +14,25 @@ int main()
     string choice;
     int EnemyDamage = 3;
     int Heal = 5;
-    int Potions = 1;
+    int Potions = 2;
 
    while (PlayerHealth > 0 && EnemieHealth > 0) // While The player and the enemies health has not reach 0 this will continue being called
    {
         cout << "Player has: " << PlayerHealth << " HP" << endl;
         cout << "Enemie has: " << EnemieHealth << " HP" << endl;
-
+        cout << "Actions: Attack - Block - Heal: " << endl;
+        cout << "Potions: " << Potions << endl;
         cin >> choice;
 
-        if (choice == "attack")
+        if (choice == "Attack")
         {
             cout << "You dealt 2 damage!";
 
             EnemieHealth -= 2;
+            
+            cout << "The enemy dealt" << EnemyDamage << endl;
+
+            PlayerHealth -= EnemyDamage;
         }
     if (choice == "Block")
     {
@@ -41,12 +46,12 @@ int main()
         cout << "You healed: " << Heal << " Health." << endl;
         PlayerHealth += Heal;
         Potions -= 1;
-
+       
     }
 
     else
     {
-        cout << "Thats not a valid action" << endl;
+        cout << "Not something you can do" << endl;
 
     }
 
